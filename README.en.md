@@ -40,18 +40,14 @@ Select an engine in settings. The current public source defaults to Codex and in
 
 ## Research cases
 
-The current technical report contains seven collaborative studies and a plotting capability evolution experiment. Appendices A–H provide reviewable materials showing how review changed an analysis, proof or interpretation.
+The current technical report contains three collaborative studies and a plotting capability evolution experiment. Appendices A–D provide reviewable materials showing how review changed an analysis, proof or interpretation.
 
 | Appendix | Case | Key process | Public materials |
 | --- | --- | --- | --- |
 | A | **Plotting capability evolution and centralized feedback** | Candidate revision, evaluation, human approval, in-session activation and rollback, with a server feedback workflow. | [Materials](https://github.com/MultiHugo/sciforge-self-evolution/tree/b30c64821a435a3eedf4e35bb5a28a1ae12b5188) |
-| B | **TISSUE spatial transcriptomics intervals** | Freeze the split, correct feature leakage identified in review, then deliver coverage and differential analysis. | [Materials](https://github.com/ClaudiaW124/sciforge-tissue-dataset7-intervals) |
-| C | **Pediatric sepsis: bulk and single-cell analysis** | Connect candidate screening, revised input checks and single-cell profiling through three-role handoffs. | [Materials](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
-| D | **Heart Disease cohort collaboration** | Share local baselines and use cross-review to investigate the VA accuracy–AUROC discrepancy. | [Materials](https://github.com/MultiHugo/sciforge-heart-disease-collaboration/tree/f5a20783505fa179e3cdbeb756f6ed0e594e7784) |
-| E | **Small-molecule prioritization for Alzheimer’s disease** | Hand off literature, activity models and ADMET risk assessments, recording a concrete screening-rule adjustment. | [Materials](https://github.com/CPLASF2049/sciforge-ad-smallmolecule/tree/75dc5ac) |
-| F | **Lean proof of two-pass stable sorting** | Progress from finite tests to a proof for arbitrary inputs, followed by independent recompilation. | [Materials](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/lean) |
-| G | **CUDA RMSNorm optimization** | Separate invocation preparation from GPU execution and qualify performance claims through review. | [Materials](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
-| H | **Three-role GBM-Space computational reproduction** | Coordinate single-nucleus, spatial pathology and clone analyses using versioned dictionaries and independent recomputation. | [Materials](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
+| B | **Pediatric sepsis: bulk and single-cell analysis** | Connect candidate screening, revised input checks and single-cell profiling through three-role handoffs. | [Materials](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
+| C | **CUDA RMSNorm optimization** | Separate invocation preparation from GPU execution and qualify performance claims through review. | [Materials](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
+| D | **Three-role GBM-Space computational reproduction** | Coordinate single-nucleus, spatial pathology and clone analyses using versioned dictionaries and independent recomputation. | [Materials](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
 
 The [case index and pinned versions](./docs/CASES.md) match the current paper's appendices. Reports, code and figures are available in each case repository.
 

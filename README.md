@@ -40,18 +40,14 @@ SciForge 支持 **Pi、Codex、Claude Code 和 DeepSeek Harness（DSH）**。执
 
 ## 科研案例
 
-当前技术报告包含七项协作研究，以及一项绘图能力演化实验。下面按附录 A–H 提供可复查材料，展示审阅如何实际改变分析、证明或结果解释。
+当前技术报告包含三项协作研究，以及一项绘图能力演化实验。下面按附录 A–D 提供可复查材料，展示审阅如何实际改变分析、证明或结果解释。
 
 | 附录 | 案例 | 关键过程 | 公开材料 |
 | --- | --- | --- | --- |
 | A | **科研绘图插件自进化与集中反馈** | 候选修改、评测、人工批准、会话内激活与故障回滚；附服务器反馈流程。 | [材料](https://github.com/MultiHugo/sciforge-self-evolution/tree/b30c64821a435a3eedf4e35bb5a28a1ae12b5188) |
-| B | **TISSUE 空间转录组预测区间** | 冻结数据划分，审阅发现特征泄露后返修，再交付覆盖率与差异分析。 | [材料](https://github.com/ClaudiaW124/sciforge-tissue-dataset7-intervals) |
-| C | **儿童脓毒症 bulk 与单细胞联合分析** | 候选筛选、输入规范返修和单细胞定位，通过三方交接形成联合结果。 | [材料](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
-| D | **Heart Disease 机构分区协作分析** | 共享本地基线，由交叉审阅追问 VA 准确率与 AUROC 的差异。 | [材料](https://github.com/MultiHugo/sciforge-heart-disease-collaboration/tree/f5a20783505fa179e3cdbeb756f6ed0e594e7784) |
-| E | **阿尔茨海默病小分子优选** | 文献、活性建模与 ADMET 风险交接，记录筛选规则的具体调整。 | [材料](https://github.com/CPLASF2049/sciforge-ad-smallmolecule/tree/75dc5ac) |
-| F | **Lean 两遍稳定排序证明** | 从有限枚举测试推进到任意输入的形式化证明，并独立复编。 | [材料](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/lean) |
-| G | **CUDA RMSNorm 算子优化** | 区分调用准备与 GPU 执行成本，审阅并修正性能结论的适用范围。 | [材料](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
-| H | **GBM-Space 三方计算复现** | 单核、空间病理和克隆分析分工，共享版本化字典并交叉复算。 | [材料](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
+| B | **儿童脓毒症 bulk 与单细胞联合分析** | 候选筛选、输入规范返修和单细胞定位，通过三方交接形成联合结果。 | [材料](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
+| C | **CUDA RMSNorm 算子优化** | 区分调用准备与 GPU 执行成本，审阅并修正性能结论的适用范围。 | [材料](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
+| D | **GBM-Space 三方计算复现** | 单核、空间病理和克隆分析分工，共享版本化字典并交叉复算。 | [材料](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
 
 [案例索引与固定版本](./docs/CASES.md)与当前论文附录保持一致，报告、代码和图件见各案例仓库。
 
