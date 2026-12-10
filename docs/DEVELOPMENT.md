@@ -4,27 +4,20 @@
 
 ## Repository and branch baseline
 
-This source candidate contains the desktop client, local workers, domains/plugins,
+This repository contains the desktop client, local workers, domains/plugins,
 and shared collaboration contracts. Cloud server code, database migrations,
 Zulip server adapters, deployment operations and remote-ssh are not included.
 Do not restore private monorepo material to make a client checkout work.
 
-The existing `AGI4Sci/SciForge-client` repository is private. The future public
-source destination has not been created; no public clone URL is promised here.
-Use an authorized checkout, or replace the URL variable below with the destination
-approved by the maintainer once available. Do not make the existing repository
-and its old history public as a substitute for a reviewed clean source export.
+The public client repository is [AGI4Sci/SciForge](https://github.com/AGI4Sci/SciForge).
 
 ```bash
-# Set SCIFORGE_CLIENT_REPOSITORY_URL to an approved URL you can access first.
-: "${SCIFORGE_CLIENT_REPOSITORY_URL:?Set an authorized client repository URL}"
-git clone "$SCIFORGE_CLIENT_REPOSITORY_URL" SciForge-client
-cd SciForge-client
+git clone https://github.com/AGI4Sci/SciForge.git
+cd SciForge
 ```
 
-The current client integration branch is `main`. Start a short-lived branch from
-it, submit a PR to `main`, and merge only after review and required checks. If a
-future destination selects another default branch, follow that repository's rules.
+Start a short-lived branch from `main`, submit a PR to `main`, and merge after
+review and required checks.
 
 ```bash
 git checkout main
@@ -40,7 +33,7 @@ git push origin feat/short-description
 
 ## Local setup and validation
 
-Use Node.js 22.12+ and the platform's native build tools; see
+Use Node.js 22.13+ and the platform's native build tools; see
 [INSTALL.md](../INSTALL.md). Run commands from the client repository root.
 Cloud credentials and access to the closed-source repository are not prerequisites
 for local client development. Model execution separately requires a supported,
@@ -53,7 +46,7 @@ npm run test
 npm run build
 ```
 
-These are real root package scripts, not a claim that this candidate has passed
+These are real root package scripts, not a claim that this checkout has passed
 installation, compilation or runtime acceptance. Installation and lifecycle hooks
 may download artifacts or build native modules; `test`, `typecheck` and `build`
 also invoke prerequisite builds. Review their full script chains before execution.
@@ -86,7 +79,7 @@ npm run contracts:test
 See [collaboration test setup](../COLLABORATION_TEST_SETUP_GUIDE.md) and the
 [issue/evidence template](../COLLABORATION_TEST_ISSUE_TEMPLATE.md). Cloud operators
 provide their own current private operations guide, isolated test service and
-accounts; no cloud deployment guide or server command is supplied by this candidate.
+accounts; no cloud deployment guide or server command is supplied by this checkout.
 Do not use production databases, bots or credentials for development. Keep optional
 cloud configuration empty until an authorized test service is available; this does
 not count as real cloud acceptance.

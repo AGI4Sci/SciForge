@@ -4,22 +4,17 @@
 
 ## 仓库与分支基线
 
-本源码候选包含桌面客户端、本地 worker、域/插件和共享协作协议；不包含云端服务、
+本仓库包含桌面客户端、本地 worker、域/插件和共享协作协议；不包含云端服务、
 数据库迁移、Zulip 服务端适配、部署运维与 remote-ssh。不要为启动客户端恢复私有单仓材料。
 
-既有 `AGI4Sci/SciForge-client` 仓库目前是 private；未来公开源码目的地尚未创建，
-这里不承诺可公开克隆的 URL。使用获授权的 checkout，或在目的地就绪后将下列变量替换为
-维护者批准且你有权访问的地址。不能用直接公开旧仓及其历史来替代审定的干净源码导出。
+公开客户端仓库为 [AGI4Sci/SciForge](https://github.com/AGI4Sci/SciForge)。
 
 ```bash
-# 先将 SCIFORGE_CLIENT_REPOSITORY_URL 设为获授权的客户端仓库地址。
-: "${SCIFORGE_CLIENT_REPOSITORY_URL:?Set an authorized client repository URL}"
-git clone "$SCIFORGE_CLIENT_REPOSITORY_URL" SciForge-client
-cd SciForge-client
+git clone https://github.com/AGI4Sci/SciForge.git
+cd SciForge
 ```
 
-当前客户端集成分支为 `main`。从它建立短期分支，PR 回到 `main`，评审和必需检查通过后
-再合并。如果未来公开目的地选择其他默认分支，应以该仓库规则为准。
+从 `main` 建立短期分支，PR 回到 `main`，评审和必需检查通过后再合并。
 
 ```bash
 git checkout main
@@ -35,7 +30,7 @@ git push origin feat/short-description
 
 ## 本地准备与验证
 
-使用 Node.js 22.12+ 和当前平台原生编译工具，详见 [INSTALL.md](../INSTALL.md)。
+使用 Node.js 22.13+ 和当前平台原生编译工具，详见 [INSTALL.md](../INSTALL.md)。
 所有命令在客户端仓库根目录运行。本地开发不要求云端凭据或闭源仓库权限；模型执行另需
 用户配置受支持的 runtime/provider。手动验证时使用新建空 workspace。
 
@@ -46,7 +41,7 @@ npm run test
 npm run build
 ```
 
-这些命令对应实际根 package 脚本，不代表本候选已经通过安装、编译或运行时验收。
+这些命令对应实际根 package 脚本，不代表当前 checkout已经通过安装、编译或运行时验收。
 安装与 lifecycle hook 可能下载制品、编译原生模块；test、typecheck、build 也会执行前置
 构建，运行前须审查完整脚本链。获准的离线构建可以设置
 `SCIFORGE_WORKSPACE_HOST_ARTIFACT_OFFLINE=1`，但它仅禁用 Workspace Host 制品构建器的
@@ -74,7 +69,7 @@ npm run contracts:test
 
 参见[协作测试准备](../COLLABORATION_TEST_SETUP_GUIDE.md)与
 [问题及证据模板](../COLLABORATION_TEST_ISSUE_TEMPLATE.md)。云端运维方另行提供当前私有
-运维手册、隔离测试服务与账号；本候选不提供云端部署手册或服务端运行命令。
+运维手册、隔离测试服务与账号；当前 checkout不提供云端部署手册或服务端运行命令。
 开发不得连接生产数据库、复用生产 Bot 或凭据。未取得获授权测试服务时保持云端配置为空；
 这不构成真实云端验收。
 
