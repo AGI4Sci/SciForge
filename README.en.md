@@ -53,7 +53,7 @@ The current technical report contains seven collaborative studies and a plotting
 | G | **CUDA RMSNorm optimization** | Separate invocation preparation from GPU execution and qualify performance claims through review. | [Materials](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
 | H | **Three-role GBM-Space computational reproduction** | Coordinate single-nucleus, spatial pathology and clone analyses using versioned dictionaries and independent recomputation. | [Materials](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
 
-The [case index and pinned versions](./docs/CASES.md) link to result summaries, reproduction instructions and SVG figures. [Earlier demonstrations](./docs/LEGACY_CASES.md) preserve studies including gene discovery and protein design.
+The [case index and pinned versions](./docs/CASES.md) match the current paper's appendices. Reports, code and figures are available in each case repository.
 
 ## Get started
 

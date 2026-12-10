@@ -53,7 +53,7 @@ SciForge 支持 **Pi、Codex、Claude Code 和 DeepSeek Harness（DSH）**。执
 | G | **CUDA RMSNorm 算子优化** | 区分调用准备与 GPU 执行成本，审阅并修正性能结论的适用范围。 | [材料](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
 | H | **GBM-Space 三方计算复现** | 单核、空间病理和克隆分析分工，共享版本化字典并交叉复算。 | [材料](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
 
-[案例索引与固定版本](./docs/CASES.md)包含结果摘要、复现入口及 SVG 图件链接；[早期案例](./docs/LEGACY_CASES.md)保留基因发现、蛋白设计等研究记录。
+[案例索引与固定版本](./docs/CASES.md)与当前论文附录保持一致，报告、代码和图件见各案例仓库。
 
 ## 开始使用
 
