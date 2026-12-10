@@ -1,0 +1,57 @@
+# Capabilities and architecture
+
+[简体中文](./WORKBENCH.md) · [Overview](../README.en.md) · [Research cases](./CASES.md)
+
+SciForge supports research that needs repeated analysis, multiple contributors and reviewable results. It connects execution engines, scientific tools, project collaboration and evidence records so that one delivery can become a checkable input to the next task.
+
+## Desktop, cloud and execution engines
+
+| Layer | Responsibility |
+| --- | --- |
+| Desktop workbench | Local sessions, files, scientific previews, tool execution and human review. |
+| Execution engines | Pi, Codex, Claude Code or DSH handle agent work through a shared adapter contract. |
+| Cloud services | Projects, membership, assignments, delivery versions, human decisions and managed document spaces. |
+| Mobile messaging entry point | With messaging services configured, inspect status, receive notifications and respond to human requests. |
+| Domain extensions and resource connections | Integrate tools and authorized data through plugins, Skills, MCP and governed capabilities. |
+
+This repository maintains the client and shared contracts; servers are deployed separately. Local execution and cloud project access are configured separately. The public source currently defaults to Codex and includes a separate Pi adapter. Each adapter declares its supported operations; support is not identical across engines.
+
+## Cross-role research collaboration
+
+A project defines its goals, roles, inputs and delivery requirements before contributors begin local work. Submissions retain their versions, and the project owner accepts them or requests revision. Revised results remain associated with the review that prompted them. Tasks are assigned to users, with execution ownership recorded by the cloud when a device claims the task, helping prevent duplicate execution.
+
+Users, enrolled devices and local agents have distinct identities. Human requests bind to specific tasks and versions; ordinary chat replies do not become formal authorization. An AI coordinator can organize plans and progress, while researchers retain control over assignments, consequential approvals and acceptance. Subsequent work continues from recorded task state and materials.
+
+Implementation: [Collaboration domain](../packages/domains/collaboration/README.md) · [Identity and access context](./contexts/identity-access/CONTEXT.md).
+
+## Shared cloud documents
+
+The embedded SiYuan editor can sit beside a conversation or dock on the left, at the bottom or in the main area. Managed mode uses the signed-in account's personal space and project memberships, with access enforced by the service. Custom SiYuan deployments are configured separately and retain their deployment-specific permissions.
+
+Reading, searching, editing and commenting use the same cloud-note capability surface. Agent edits bind to the resource and version previously read; changed versions require a fresh read. Locked regions, write receipts and deletion confirmation help protect reviewed content and reconcile repeated requests. Single-document sharing supports controlled access and revocation through the corresponding service.
+
+The editor's native AI rewrite and polish actions use SciForge's local Model Router. Provider keys are not sent to the shared SiYuan page or note server. Selected text is sent to the model provider configured by the user. This path requires an API-mode text model.
+
+Implementation: [Cloud notes domain](../packages/domains/siyuan-content-space-provider/README.md).
+
+## Scientific evidence and review
+
+The session-level Evidence DAG and cross-session Project DAG organize sources, versioned artifacts, claims and reviews. Researchers can navigate from a claim to its material and source location. Review snapshots preserve the basis of an earlier judgment, while upstream changes identify results that need another check.
+
+Evidence review operates on recorded materials and selected snapshots, examining missing sources, version changes and the support connecting analyses to conclusions. It raises findings through a read-only side chain for researchers to assess. Record completeness, file integrity and scientific validity remain distinct checks.
+
+Implementation: [Evidence DAG](../packages/domains/evidence-dag/README.md) · [Project DAG](../packages/domains/project-dag/README.md) · [Research checkpoints](../packages/domains/research-checkpoints/README.md).
+
+## Laboratory resources and extension
+
+Domain packages own their UI and backend contracts. Plugins, Skills and MCP can integrate analysis programs, data retrieval and laboratory services. Calls use governed entry points with resource permissions and human approvals. Scientific previews provide shared context for sequences, molecules, omics, spectra and imaging.
+
+Teams can adapt these interfaces to internal data systems, compute resources and business tools. Resource accounts, accessible data and connectors require configuration for the laboratory environment. Material collection and weekly reporting can reuse task and approval mechanisms; business-specific rules and on-site integration belong to the deployment.
+
+Implementation: [Domain package architecture](./domain-package-architecture.zh-CN.md) · [Plugins](../plugins/README.md) · [Model access](./model-access-and-tracing.md).
+
+## Versions and deployment
+
+Public source, installers and report cases have separate versions. Cases document research and review in their recorded environments. Use release notes for installation and the case's pinned commit and dependencies for reproduction. The Pi adapter in this repository does not make Pi the default or imply that every installer contains identical capabilities.
+
+Data protection depends on service permissions, device configuration and the execution environment together. Multiple accounts alone do not establish physical isolation or compliance certification. Verify authorization and egress policies in the actual deployment before connecting private data.

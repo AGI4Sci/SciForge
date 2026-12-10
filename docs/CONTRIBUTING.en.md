@@ -27,21 +27,21 @@ Contributions are welcome for:
 
 The repository keeps one long-lived branch:
 
-- `gui`: the shared main branch for the desktop app, cloud collaboration service, and mobile collaboration contract
-- feature branches: short-lived branches created from `gui` and deleted after merge
+- `main`: the integration branch for the public client and shared contracts
+- feature branches: short-lived branches created from `main` and deleted after merge
 
 Rules:
 
-- Except for maintainer releases or emergency fixes, do not push directly to `gui`
-- Start daily work from a short-lived branch based on the latest `gui`
-- Open pull requests into `gui` unless maintainers explicitly request another base branch
-- Separate desktop, cloud, and future native mobile targets by directories, packages, and release artifacts—not permanent target branches
+- Except for maintainer releases or emergency fixes, do not push directly to `main`
+- Start daily work from a short-lived branch based on the latest `main`
+- Open pull requests into `main` unless maintainers explicitly request another base branch
+- Keep client packages and shared contracts in this repository; cloud services are maintained and deployed separately
 
 ## Before You Start
 
 1. Make sure your local repository is up to date.
-2. Switch to `gui` and create a short-lived feature branch from it.
-3. Install dependencies with `npm install`.
+2. Switch to `main` and create a short-lived feature branch from it.
+3. Install dependencies with `npm ci`.
 4. Confirm the project starts or builds successfully before making changes.
 
 ## Shape of a Typical PR
@@ -136,7 +136,7 @@ Attach a video or GIF if UI changed. Screenshots are welcome as extra context.
 List unit tests added or updated if project logic changed.
 ```
 
-For most contributions, open a short-lived feature branch PR into `gui` instead of pushing directly to `gui`.
+For most contributions, open a short-lived feature branch PR into `main` instead of pushing directly to `main`.
 
 ## Review Standards
 
