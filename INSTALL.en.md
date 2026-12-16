@@ -4,15 +4,25 @@
 
 ## Download an installer
 
-Choose your operating system and architecture from [GitHub Releases](https://github.com/AGI4Sci/SciForge/releases). The current public release, `v0.2.18`, provides:
+[v0.2.18 Frontier](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18) is a **pre-release**. GitHub’s Latest badge can point to an older build. Check the tag and release notes on the [Releases page](https://github.com/AGI4Sci/SciForge/releases) before downloading. For the current development version, run the source from `main`.
 
-| Platform | File |
+| Platform | Installer |
 | --- | --- |
-| Windows x64 | `SciForge-0.2.18-win-x64.exe` |
-| macOS Apple Silicon / Intel | `SciForge-0.2.18-mac-arm64.dmg` / `SciForge-0.2.18-mac-x64.dmg` |
-| Linux x86_64 | `SciForge-0.2.18-linux-x86_64.AppImage` |
+| Windows x64 | [SciForge-0.2.18-win-x64.exe](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-win-x64.exe) |
+| macOS · Apple Silicon | [SciForge-0.2.18-mac-arm64.dmg](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-mac-arm64.dmg) |
+| macOS · Intel | [SciForge-0.2.18-mac-x64.dmg](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-mac-x64.dmg) |
+| Linux x86_64 | [SciForge-0.2.18-linux-x86_64.AppImage](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-linux-x86_64.AppImage) |
 
-Consult the [release page](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18) for installation notes and checksums. This Windows release is unsigned and may display an unknown-publisher prompt. Release packages and `main` may contain different capabilities.
+### Verify your download
+
+For v0.2.18, the Windows installer is unsigned and the macOS builds are ad hoc signed and unnotarized. In your download folder, run the command for your file. Compare the output with the matching entry in [SHA256SUMS-windows.txt](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SHA256SUMS-windows.txt) or [SHA256SUMS.txt](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SHA256SUMS.txt) for macOS and Linux. If the values differ, stop and download the file again.
+
+| Platform | SHA-256 command |
+| --- | --- |
+| Windows PowerShell | `(Get-FileHash -Algorithm SHA256 SciForge-0.2.18-win-x64.exe).Hash` |
+| macOS · Apple Silicon | `shasum -a 256 SciForge-0.2.18-mac-arm64.dmg` |
+| macOS · Intel | `shasum -a 256 SciForge-0.2.18-mac-x64.dmg` |
+| Linux x86_64 | `sha256sum SciForge-0.2.18-linux-x86_64.AppImage` |
 
 ## Run from source
 
@@ -34,6 +44,19 @@ npm run dev
 
 Local use does not require a cloud account. `.env.local` is optional: use [`.env.local.example`](./.env.local.example) when configuring service endpoints through environment variables, and never commit credentials.
 
+## Try a local task
+
+In an empty workspace, save the following as `measurements.csv`. Start a conversation in that workspace and ask the selected engine to read the file, report the number of observations and calculate the mean of `value` without editing the file.
+
+```csv
+sample,value
+A,10
+B,14
+C,18
+```
+
+Expect **3 observations** and a **mean of 14**. If the file cannot be found, check the workspace directory and file access. If the conversation fails to start, check the engine executable and its authentication. This task requires no SciForge cloud account.
+
 ## Development checks
 
 ```bash
@@ -42,6 +65,6 @@ npm test
 npm run build
 ```
 
-These are development commands, not a claim of fresh cross-platform installation validation for each documentation change. See the [development guide](./docs/DEVELOPMENT.md) for prerequisites and lifecycle builds.
+See the [development guide](./docs/DEVELOPMENT.md) for prerequisites and lifecycle builds.
 
 Continue with the [user guide](https://agi4sci.github.io/sciforge-docs-v2/) or the [case index](./docs/CASES.md) for research reproduction.

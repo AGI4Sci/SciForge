@@ -1,6 +1,6 @@
 # Contributing
 
-[Simplified Chinese](./CONTRIBUTING.zh-CN.md)
+[简体中文](./CONTRIBUTING.zh-CN.md)
 
 Thank you for contributing to SciForge.
 
@@ -175,11 +175,13 @@ Examples:
 
 ## Reporting Issues
 
-When reporting issues, please include:
+Use the [bug form](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml) or [feature form](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml). Remove credentials and private data from examples. Follow the [security policy](../SECURITY.md) for vulnerabilities.
+
+For a reproducible bug report, include the following details.
 
 - Operating system and version
-- SciForge version (from Settings or the About dialog)
-- Bundled `sciforge` version (`kun --version` in the same directory, if available)
+- SciForge release tag or source commit (`git rev-parse --short HEAD`)
+- Engine or plugin name and version, if relevant
 - Steps to reproduce the issue
 - Expected vs actual behavior
 - Relevant error messages, logs, or screenshots

@@ -1,12 +1,12 @@
 **简体中文** | [English](./README.en.md)
 
-# SciForge · 面向科研的智能体工作台
+# SciForge 2.0 · 面向可复核研究的人机协作工作台
 
-**推进耗时数天、多人配合、结果需要复核的复杂研究。**
+**从一条研究结论，追溯到它用过的数据、代码和审阅意见。**
 
-SciForge 把 AI 执行、跨角色协作、协同云文档和科研证据审查放进同一工作台。研究者确定目标、确认分工并审阅交付；智能体调用工具、运行分析、整理结果，下一轮研究从已记录的材料与审阅意见继续。
+研究者提出问题，智能体把目标拆成任务，调用本地工具完成分析。研究者确认计划、批准关键操作，并决定采纳结果还是退回修改。SciForge 记录每次交接所用的版本和审阅决定。数据更正后，团队可以查到哪些结论需要重新核对。
 
-[下载安装](https://github.com/AGI4Sci/SciForge/releases) · [使用手册](https://agi4sci.github.io/sciforge-docs-v2/) · [科研案例](./docs/CASES.md) · [源码安装](./INSTALL.md) · [English](./README.en.md)
+[下载安装](./INSTALL.md) · [使用手册](https://agi4sci.github.io/sciforge-docs-v2/) · [科研案例](./docs/CASES.md) · [文档导航](./docs/README.md)
 
 ## 特色能力
 
@@ -19,12 +19,18 @@ SciForge 把 AI 执行、跨角色协作、协同云文档和科研证据审查�
 
 桌面端承担本地研究与工具执行，云端服务维护项目、成员和交付状态；配置相应服务后，可通过手机消息入口查看进度、回应需要人工确认的事项。AI 协调者协助整理计划与进度，正式派单、关键审批和成果采纳由授权负责人确认。
 
-## 从研究问题到可复核交付
+## 科研案例
 
-1. **明确问题**：建立项目，约定研究目标、输入材料、角色与验收标准。
-2. **分工执行**：成员在各自工作区开展分析，提交方法、结果和版本化产物。
-3. **共同审阅**：对照材料检查结论，提出具体修订意见，完成下一轮交付。
-4. **确认与延续**：负责人采纳结果，将研究记录、证据与审阅历史留给后续任务。
+SciForge 2.0 技术报告用四项研究展示团队如何修复工具、核对测量结果和复查结论。下表按论文附录顺序排列，点击案例名可查看公开材料。
+
+| 附录 | 案例 | 研究发现 |
+| --- | --- | --- |
+| A | [科研绘图插件的受控自进化](https://github.com/MultiHugo/sciforge-self-evolution) | 多面板绘图漏掉了误差棒。五组配对试验中，有评测反馈时 3 组通过全部公开测试，无反馈时为 1 组。会话内更新将版本就绪时间中位数从 30.97 秒降至 0.93 秒。 |
+| B | [蛋白质结构的多模态比对](https://github.com/CPLASF2049/Protein-Modality-Interaction) | 研究者看图定位残基，再用本地脚本比对原子坐标。六个设计中，预测置信度最高的候选与天然结构的 Cα RMSD 为 0.73 Å，另一个候选更接近天然结构，为 0.58 Å。 |
+| C | [CUDA RMSNorm 融合算子的加速条件](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) | 在 72 种配置下，预先校验输入后重放 CUDA 图，相比 PyTorch 的几何平均加速比为 1.41 倍。若每次调用都校验输入，融合算子在其中 61 种配置下更慢。 |
+| D | [胶质母细胞瘤多模态分析的协作复现](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) | 两组独立分析对同一区域的富集差值估计相差 0.53 个百分点。交叉审阅发现覆盖率的边界处理不同，统一容差后，两组结果均为 17.41 个百分点。 |
+
+[查看各案例的实验条件、审阅过程和复现版本](./docs/CASES.md)
 
 ## 与执行引擎配合
 
@@ -38,22 +44,9 @@ SciForge 支持 **Pi、Codex、Claude Code 和 DeepSeek Harness（DSH）**。执
 
 引擎可在设置中选择。当前公开源码默认选择 Codex，Pi 已有适配入口；可执行程序、模型配置和各引擎支持的操作见[安装说明](./INSTALL.md)。
 
-## 科研案例
-
-当前技术报告包含三项协作研究，以及一项绘图能力演化实验。下面按附录 A–D 提供可复查材料，展示审阅如何实际改变分析、证明或结果解释。
-
-| 附录 | 案例 | 关键过程 | 公开材料 |
-| --- | --- | --- | --- |
-| A | **科研绘图插件自进化与集中反馈** | 候选修改、评测、人工批准、会话内激活与故障回滚；附服务器反馈流程。 | [材料](https://github.com/MultiHugo/sciforge-self-evolution/tree/b30c64821a435a3eedf4e35bb5a28a1ae12b5188) |
-| B | **儿童脓毒症 bulk 与单细胞联合分析** | 候选筛选、输入规范返修和单细胞定位，通过三方交接形成联合结果。 | [材料](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
-| C | **CUDA RMSNorm 算子优化** | 区分调用准备与 GPU 执行成本，审阅并修正性能结论的适用范围。 | [材料](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
-| D | **GBM-Space 三方计算复现** | 单核、空间病理和克隆分析分工，共享版本化字典并交叉复算。 | [材料](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
-
-[案例索引与固定版本](./docs/CASES.md)与当前论文附录保持一致，报告、代码和图件见各案例仓库。
-
 ## 开始使用
 
-在 [Releases](https://github.com/AGI4Sci/SciForge/releases) 选择对应系统的安装包，或从源码启动：
+体验桌面版可下载 [v0.2.18 Frontier 预发行版](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18)，按[安装指南](./INSTALL.md)选择系统并校验文件。要运行当前源码，请执行以下命令。
 
 ```bash
 git clone https://github.com/AGI4Sci/SciForge.git
@@ -74,7 +67,9 @@ npm run dev
 | [开发指南](./docs/DEVELOPMENT.zh-CN.md) | 环境、测试、构建和协作约定 |
 | [贡献指南](./CONTRIBUTING.md) · [安全策略](./SECURITY.zh-CN.md) | 提交改进与报告安全问题 |
 
-欢迎贡献分析工具、科学数据预览、Skills、运行引擎适配、复现案例与文档。真实科研需求可以通过[需求采集页](https://agi4sci.github.io/SciForge/submit/)提交，确认后会成为公开 GitHub Issue，请使用适合公开的信息。
+[反馈故障](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml) · [建议功能](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml) · [提交科研需求](https://agi4sci.github.io/SciForge/submit/)
+
+这些表单会创建公开 Issue。提交前请移除凭据和未公开的研究数据。安全问题请按[安全策略](./SECURITY.zh-CN.md)私下报告。
 
 本仓维护桌面客户端、领域扩展和共享协议；云端服务单独部署。安装包、公开源码和案例环境可能属于不同版本，复现时请使用案例指定的提交与依赖。
 

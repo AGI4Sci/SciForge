@@ -1,12 +1,12 @@
 [简体中文](./README.md) | **English**
 
-# SciForge · An Agent Workbench for Scientific Research
+# SciForge 2.0 · A Workbench for Verifiable Human–Agent Research
 
-**Advance research that takes days, involves multiple contributors, and needs results others can check.**
+**Trace a research claim back to the data, code and review decisions behind it.**
 
-SciForge brings agent execution, cross-role collaboration, shared cloud documents and scientific evidence review into one workbench. Researchers set goals, confirm assignments and review deliveries. Agents use tools, run analyses and organize results; subsequent work continues from the recorded materials and review decisions.
+Researchers set a goal. Agents break it into tasks and run analyses with local tools. Researchers confirm the plan, approve consequential actions and decide whether to accept a result or request a revision. SciForge records the versions and decisions at each handoff so the team can identify which conclusions need review when an input changes.
 
-[Download](https://github.com/AGI4Sci/SciForge/releases) · [User guide](https://agi4sci.github.io/sciforge-docs-v2/) · [Research cases](./docs/CASES.md) · [Build from source](./INSTALL.en.md)
+[Install](./INSTALL.en.md) · [User guide](https://agi4sci.github.io/sciforge-docs-v2/) · [Research cases](./docs/CASES.md) · [Documentation index](./docs/README.md)
 
 ## What SciForge provides
 
@@ -19,12 +19,18 @@ SciForge brings agent execution, cross-role collaboration, shared cloud document
 
 The desktop runs local research and tools; cloud services maintain projects, membership and delivery state. With the corresponding services configured, a mobile messaging entry point supports progress checks and human responses. An AI coordinator helps organize plans and progress, while authorized researchers confirm formal assignments, consequential approvals and acceptance.
 
-## From a question to a reviewable delivery
+## Research cases
 
-1. **Define the study**: agree on goals, input materials, roles and acceptance criteria.
-2. **Execute by role**: work in separate workspaces and submit methods, results and versioned artifacts.
-3. **Review together**: check claims against materials, request specific revisions and inspect the next delivery.
-4. **Accept and continue**: retain accepted results, evidence and review history for subsequent tasks.
+Four studies in the SciForge 2.0 technical report show how teams repair tools, check measurements and review claims. The cases appear in appendix order. Each title links to the public materials.
+
+| Appendix | Case | Finding |
+| --- | --- | --- |
+| A | [Controlled self-evolution of a scientific plotting plugin](https://github.com/MultiHugo/sciforge-self-evolution) | Error bars disappeared in multi-panel figures. Across five paired trials, three runs with evaluator feedback passed all public tests, compared with one without feedback. In-session activation cut median version readiness from 30.97 to 0.93 seconds. |
+| B | [Multimodal protein structure comparison](https://github.com/CPLASF2049/Protein-Modality-Interaction) | Researchers located a residue visually, then compared atomic coordinates locally. Among six designs, the highest-confidence prediction had a Cα RMSD of 0.73 Å from the native structure. Another design was closer at 0.58 Å. |
+| C | [Auditing a fused CUDA RMSNorm speedup](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) | Across 72 configurations, CUDA graph replay with prevalidated inputs yielded a geometric mean speedup of 1.41× over PyTorch. When each call validated its inputs, the fused kernel was slower in 61 configurations. |
+| D | [Collaborative reproduction of a multimodal glioblastoma analysis](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) | Two independent estimates of regional enrichment differed by 0.53 percentage points. Review traced the gap to how the analyses handled coverage near a boundary. With a common tolerance, both estimates reached 17.41 percentage points. |
+
+[Explore the experimental conditions, review decisions and exact versions used in the paper](./docs/CASES.md)
 
 ## Working with execution engines
 
@@ -38,22 +44,9 @@ SciForge supports **Pi, Codex, Claude Code and DeepSeek Harness (DSH)**. Engines
 
 Select an engine in settings. The current public source defaults to Codex and includes a Pi adapter. See [installation](./INSTALL.en.md) for executable discovery, model configuration and runtime support.
 
-## Research cases
-
-The current technical report contains three collaborative studies and a plotting capability evolution experiment. Appendices A–D provide reviewable materials showing how review changed an analysis, proof or interpretation.
-
-| Appendix | Case | Key process | Public materials |
-| --- | --- | --- | --- |
-| A | **Plotting capability evolution and centralized feedback** | Candidate revision, evaluation, human approval, in-session activation and rollback, with a server feedback workflow. | [Materials](https://github.com/MultiHugo/sciforge-self-evolution/tree/b30c64821a435a3eedf4e35bb5a28a1ae12b5188) |
-| B | **Pediatric sepsis: bulk and single-cell analysis** | Connect candidate screening, revised input checks and single-cell profiling through three-role handoffs. | [Materials](https://github.com/jiweichen28-web/sciforge-transcriptomics-singlecell/tree/5c8474a) |
-| C | **CUDA RMSNorm optimization** | Separate invocation preparation from GPU execution and qualify performance claims through review. | [Materials](https://github.com/zx070326-hash/sciforge-lean-cuda-cases/tree/2538d5716c065cb290e8851910da210afb6f1ff5/cuda) |
-| D | **Three-role GBM-Space computational reproduction** | Coordinate single-nucleus, spatial pathology and clone analyses using versioned dictionaries and independent recomputation. | [Materials](https://github.com/jiweichen28-web/sciforge-gbm-team-reproduction) |
-
-The [case index and pinned versions](./docs/CASES.md) match the current paper's appendices. Reports, code and figures are available in each case repository.
-
 ## Get started
 
-Choose an installer for your platform from [Releases](https://github.com/AGI4Sci/SciForge/releases), or run from source:
+For a packaged build, see the [v0.2.18 Frontier pre-release](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18) and [download checks](./INSTALL.en.md). To run the current source, use the following commands.
 
 ```bash
 git clone https://github.com/AGI4Sci/SciForge.git
@@ -74,7 +67,9 @@ Source builds require **Node.js 22.13+** and platform-native build tools. Open a
 | [Development guide](./docs/DEVELOPMENT.md) | Setup, testing, builds and collaboration |
 | [Contribution guide](./docs/CONTRIBUTING.md) · [Security policy](./SECURITY.md) | Propose improvements and report vulnerabilities |
 
-Contributions of analysis tools, scientific previews, Skills, runtime adapters, reproducible cases and documentation are welcome. Submit research needs through the [request form](https://agi4sci.github.io/SciForge/submit/); confirmed submissions become public GitHub issues, so use information suitable for publication.
+[Report a bug](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml) · [Suggest a feature](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml) · [Describe a research need](https://agi4sci.github.io/SciForge/submit/)
+
+These forms create public issues. Remove credentials and unpublished data. Report security concerns privately through the [security policy](./SECURITY.md).
 
 This repository maintains the desktop client, domain extensions and shared contracts; cloud services are deployed separately. Installers, public source and case environments may use different versions. Reproduce each study with its specified commit and dependencies.
 

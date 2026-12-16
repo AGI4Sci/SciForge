@@ -1,6 +1,6 @@
 # Client Development Workflow
 
-[简体中文](./DEVELOPMENT.zh-CN.md) · [Installation](../INSTALL.md)
+[简体中文](./DEVELOPMENT.zh-CN.md) · [Installation](../INSTALL.en.md)
 
 ## Repository and branch baseline
 
@@ -34,7 +34,7 @@ git push origin feat/short-description
 ## Local setup and validation
 
 Use Node.js 22.13+ and the platform's native build tools; see
-[INSTALL.md](../INSTALL.md). Run commands from the client repository root.
+[INSTALL.en.md](../INSTALL.en.md). Run commands from the client repository root.
 Cloud credentials and access to the closed-source repository are not prerequisites
 for local client development. Model execution separately requires a supported,
 user-configured runtime/provider. Use a new empty workspace for manual checks.

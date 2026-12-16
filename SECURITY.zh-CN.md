@@ -1,5 +1,7 @@
 # 安全策略
 
+[English](./SECURITY.md)
+
 感谢您帮助保护 SciForge 及其用户的安全。
 
 ## 支持的版本
