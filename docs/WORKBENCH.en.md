@@ -1,6 +1,6 @@
 # Capabilities and architecture
 
-[简体中文](./WORKBENCH.md) · [Overview](../README.en.md) · [Research cases](./CASES.md)
+[简体中文](./WORKBENCH.md) · [Overview](../README.md) · [Research cases](./CASES.md)
 
 SciForge supports research that needs repeated analysis, multiple contributors and reviewable results. It connects execution engines, scientific tools, project collaboration and evidence records so that one delivery can become a checkable input to the next task.
 

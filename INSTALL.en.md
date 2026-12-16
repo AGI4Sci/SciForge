@@ -1,6 +1,6 @@
 # Installation and first use
 
-[简体中文](./INSTALL.md) · [Overview](./README.en.md)
+[简体中文](./INSTALL.md) · [Overview](./README.md)
 
 ## Download an installer
 
