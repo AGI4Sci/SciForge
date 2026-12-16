@@ -1,6 +1,6 @@
 # SciForge 文档 / Documentation
 
-[中文首页](../README.md) · [English overview](../README.en.md) · [在线手册 / User guide](https://agi4sci.github.io/sciforge-docs-v2/)
+[中文首页](../README.zh-CN.md) · [English overview](../README.md) · [在线手册 / User guide](https://agi4sci.github.io/sciforge-docs-v2/)
 
 ## 从这里开始 / Start here
 

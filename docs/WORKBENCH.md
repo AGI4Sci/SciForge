@@ -1,6 +1,6 @@
 # 能力与架构
 
-[English](./WORKBENCH.en.md) · [首页](../README.md) · [科研案例](./CASES.md)
+[English](./WORKBENCH.en.md) · [首页](../README.zh-CN.md) · [科研案例](./CASES.md)
 
 SciForge 面向需要多轮分析、多人配合和结果复核的研究。它把执行引擎、领域工具、项目协作与证据记录接起来，让一次交付能够成为下一项任务可检查的输入。
 

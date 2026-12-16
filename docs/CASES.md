@@ -1,6 +1,6 @@
 # 科研案例 / Research cases
 
-[中文首页](../README.md) · [English overview](../README.en.md)
+[中文首页](../README.zh-CN.md) · [English overview](../README.md)
 
 下表按 SciForge 2.0 技术报告的附录 A–D 排列。点击版本号可打开论文使用的代码和实验记录。复现时请按对应版本的说明准备数据和环境。
 

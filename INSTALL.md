@@ -1,6 +1,6 @@
 # 安装与最小使用
 
-[English](./INSTALL.en.md) · [首页](./README.md)
+[English](./INSTALL.en.md) · [首页](./README.zh-CN.md)
 
 ## 下载安装包
 
