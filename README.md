@@ -6,7 +6,7 @@
 
 研究者提出问题，智能体把目标拆成任务，调用本地工具完成分析。研究者确认计划、批准关键操作，并决定采纳结果还是退回修改。SciForge 记录每次交接所用的版本和审阅决定。数据更正后，团队可以查到哪些结论需要重新核对。
 
-[下载安装](https://github.com/AGI4Sci/SciForge/releases) · [使用手册](https://agi4sci.github.io/sciforge-docs-v2/) · [科研案例](./docs/CASES.md) · [源码安装](./INSTALL.md) · [English](./README.en.md)
+[下载安装](./INSTALL.md) · [使用手册](https://agi4sci.github.io/sciforge-docs-v2/) · [科研案例](./docs/CASES.md) · [文档导航](./docs/README.md)
 
 ## 特色能力
 
@@ -46,7 +46,7 @@ SciForge 支持 **Pi、Codex、Claude Code 和 DeepSeek Harness（DSH）**。执
 
 ## 开始使用
 
-在 [Releases](https://github.com/AGI4Sci/SciForge/releases) 选择对应系统的安装包，或从源码启动：
+体验桌面版可下载 [v0.2.18 Frontier 预发行版](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18)，按[安装指南](./INSTALL.md)选择系统并校验文件。要运行当前源码，请执行以下命令。
 
 ```bash
 git clone https://github.com/AGI4Sci/SciForge.git
@@ -67,7 +67,9 @@ npm run dev
 | [开发指南](./docs/DEVELOPMENT.zh-CN.md) | 环境、测试、构建和协作约定 |
 | [贡献指南](./CONTRIBUTING.md) · [安全策略](./SECURITY.zh-CN.md) | 提交改进与报告安全问题 |
 
-欢迎贡献分析工具、科学数据预览、Skills、运行引擎适配、复现案例与文档。真实科研需求可以通过[需求采集页](https://agi4sci.github.io/SciForge/submit/)提交，确认后会成为公开 GitHub Issue，请使用适合公开的信息。
+[反馈故障](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml) · [建议功能](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml) · [提交科研需求](https://agi4sci.github.io/SciForge/submit/)
+
+这些表单会创建公开 Issue。提交前请移除凭据和未公开的研究数据。安全问题请按[安全策略](./SECURITY.zh-CN.md)私下报告。
 
 本仓维护桌面客户端、领域扩展和共享协议；云端服务单独部署。安装包、公开源码和案例环境可能属于不同版本，复现时请使用案例指定的提交与依赖。
 

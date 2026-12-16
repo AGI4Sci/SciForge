@@ -50,6 +50,17 @@ Teams can adapt these interfaces to internal data systems, compute resources and
 
 Implementation: [Domain package architecture](./domain-package-architecture.zh-CN.md) · [Plugins](../plugins/README.md) · [Model access](./model-access-and-tracing.md).
 
+## What to check when reviewing a claim
+
+The [four studies in the technical report](./CASES.md) illustrate how the review question determines which records to inspect.
+
+| Review question | Records to compare |
+| --- | --- |
+| A · Does the plotting fix preserve error bars? | Compare single-panel and multi-panel figures for the same input. Check public tests, held-out tests and rollback records separately. |
+| B · Does the selected image location match the measurement? | Match the annotation to the local measurement record. Compare the confidence ranking with the structural deviation ranking. |
+| C · Does the speedup include input validation? | Check the timing boundaries. Report prevalidated replay and per-call validation separately. |
+| D · Why did two enrichment estimates differ? | Check the treatment of coverage near the boundary. Then check whether the summary weights spots or patients equally. |
+
 ## Versions and deployment
 
 Public source, installers and report cases have separate versions. Cases document research and review in their recorded environments. Use release notes for installation and the case's pinned commit and dependencies for reproduction. The Pi adapter in this repository does not make Pi the default or imply that every installer contains identical capabilities.

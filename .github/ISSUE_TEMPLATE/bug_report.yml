@@ -1,5 +1,5 @@
-name: Bug report
-description: Report a reproducible bug or regression in SciForge
+name: 故障反馈 / Bug report
+description: 提交可复现的问题 / Report a reproducible problem
 title: "[Bug] "
 labels:
   - bug
@@ -7,67 +7,65 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping us improve SciForge.
-        Please include enough detail for someone else to reproduce the issue.
+        这里的内容将公开。请移除密钥、个人信息和未公开数据。漏洞请按[安全策略](https://github.com/AGI4Sci/SciForge/security/policy)私下报告。
+        Issues are public. Remove secrets, personal information and private data. Report vulnerabilities privately through the [security policy](https://github.com/AGI4Sci/SciForge/security/policy).
   - type: textarea
     id: summary
     attributes:
-      label: Summary
-      description: What happened?
-      placeholder: A concise description of the bug.
-    validations:
-      required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to reproduce
-      description: Share the exact steps we should follow.
-      placeholder: |
-        1. Open ...
-        2. Click ...
-        3. See error ...
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected behavior
-      placeholder: What did you expect to happen?
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual behavior
-      placeholder: What actually happened?
+      label: 问题概述 / Summary
+      description: 你在完成什么任务时遇到了问题？What task were you working on?
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: SciForge version
-      placeholder: e.g. v0.1.0
+      label: 安装包版本或源码提交 / Release tag or commit
+      description: 源码运行时可用 `git rev-parse --short HEAD`。For source builds, use the short commit ID.
+      placeholder: v0.2.18 Frontier
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: Operating system
-      placeholder: e.g. macOS 15.5, Windows 11, Ubuntu 24.04
+      label: 操作系统与架构 / Operating system and architecture
+      placeholder: Windows 11 x64, macOS arm64, Ubuntu 24.04 x86_64
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: 执行引擎或插件 / Engine or plugin
+      description: 如有关联，请提供名称和版本。Include the name and version if relevant.
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 从最小示例开始，必要时使用模拟数据。Start with a minimal example and use synthetic data where needed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果 / Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果 / Actual behavior
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs or screenshots
-      description: Paste relevant logs, stack traces, or screenshots if available.
-      render: shell
+      label: 脱敏日志或截图 / Redacted logs or screenshots
+      description: 仅附上与问题相关的内容。Include only relevant excerpts.
   - type: checkboxes
     id: terms
     attributes:
-      label: Checklist
+      label: 提交前检查 / Checklist
       options:
-        - label: I searched existing issues before opening this report.
+        - label: 已搜索现有问题。I searched existing issues.
           required: true
-        - label: I removed sensitive information from logs and screenshots.
+        - label: 已移除敏感信息。I removed sensitive information.
           required: true

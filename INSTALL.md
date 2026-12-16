@@ -4,15 +4,25 @@
 
 ## 下载安装包
 
-从 [GitHub Releases](https://github.com/AGI4Sci/SciForge/releases) 选择对应系统和架构的安装包。当前公开发行版 `v0.2.18` 提供：
+[v0.2.18 Frontier](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18) 是**预发行版**。GitHub 的 Latest 标记可能指向更早的版本，下载前请在[全部发行版](https://github.com/AGI4Sci/SciForge/releases)中核对版本号和发行说明。要体验开发中的功能，可以按下文从 `main` 源码启动。
 
-| 系统 | 文件 |
+| 平台 | 安装包 |
 | --- | --- |
-| Windows x64 | `SciForge-0.2.18-win-x64.exe` |
-| macOS Apple Silicon / Intel | `SciForge-0.2.18-mac-arm64.dmg` / `SciForge-0.2.18-mac-x64.dmg` |
-| Linux x86_64 | `SciForge-0.2.18-linux-x86_64.AppImage` |
+| Windows x64 | [SciForge-0.2.18-win-x64.exe](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-win-x64.exe) |
+| macOS · Apple Silicon | [SciForge-0.2.18-mac-arm64.dmg](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-mac-arm64.dmg) |
+| macOS · Intel | [SciForge-0.2.18-mac-x64.dmg](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-mac-x64.dmg) |
+| Linux x86_64 | [SciForge-0.2.18-linux-x86_64.AppImage](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SciForge-0.2.18-linux-x86_64.AppImage) |
 
-安装说明、文件校验值与后续版本以[发行页](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18)为准。Windows 此版本未做正式代码签名，系统可能提示未知发布者。发行包与 `main` 源码并不一定具有相同功能。
+### 校验下载文件
+
+v0.2.18 的 Windows 安装包未签名，macOS 安装包采用临时签名，未经公证。在下载目录运行对应的命令，按文件名比对校验值。Windows 使用 [SHA256SUMS-windows.txt](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SHA256SUMS-windows.txt)，macOS 和 Linux 使用 [SHA256SUMS.txt](https://github.com/AGI4Sci/SciForge/releases/download/v0.2.18/SHA256SUMS.txt)。如结果不同，请停止安装并重新下载。
+
+| 平台 | SHA-256 校验命令 |
+| --- | --- |
+| Windows PowerShell | `(Get-FileHash -Algorithm SHA256 SciForge-0.2.18-win-x64.exe).Hash` |
+| macOS · Apple Silicon | `shasum -a 256 SciForge-0.2.18-mac-arm64.dmg` |
+| macOS · Intel | `shasum -a 256 SciForge-0.2.18-mac-x64.dmg` |
+| Linux x86_64 | `sha256sum SciForge-0.2.18-linux-x86_64.AppImage` |
 
 ## 从源码启动
 
@@ -34,6 +44,19 @@ npm run dev
 
 本地客户端不要求云端账号。`.env.local` 也是可选项：需要通过环境变量设置服务地址时，参考 [`.env.local.example`](./.env.local.example)，不要将凭据提交到仓库。
 
+## 试跑一个本地任务
+
+在空工作区新建 `measurements.csv`，写入下方内容。在该工作区发起对话，输入“请读取 measurements.csv，告诉我有几条观测记录，计算 value 列的平均值，保持文件原样。”
+
+```csv
+sample,value
+A,10
+B,14
+C,18
+```
+
+预期得到 **3 条观测记录**，**平均值为 14**。如果找不到文件，检查工作区目录和读取权限。如果对话无法启动，检查执行引擎路径和登录或模型配置。此任务无需登录 SciForge 云端。
+
 ## 开发验证
 
 ```bash
@@ -42,6 +65,6 @@ npm test
 npm run build
 ```
 
-以上是开发检查命令，不代表每次文档更新都重新做过全平台安装验收。各命令的前置构建与环境要求见[开发指南](./docs/DEVELOPMENT.zh-CN.md)。
+各命令的前置构建与环境要求见[开发指南](./docs/DEVELOPMENT.zh-CN.md)。
 
 更多操作说明见[使用手册](https://agi4sci.github.io/sciforge-docs-v2/)，研究复现请从[案例索引](./docs/CASES.md)进入。

@@ -175,11 +175,13 @@ npm run dev
 
 ## 提交 Issue
 
-提交 Issue 时，请尽可能包含以下信息：
+请按问题类型选择[故障反馈](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml)或[功能建议](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml)。示例中请移除凭据和私有数据。安全漏洞请按[安全策略](../SECURITY.zh-CN.md)私下报告。
+
+为了让其他人能复现问题，请提供以下信息。
 
 - 操作系统及版本
-- SciForge 版本（可在设置页或关于对话框查看）
-- 内置的 `sciforge` 版本（如可用，在同目录下执行 `kun --version`）
+- SciForge 安装包版本或源码提交（`git rev-parse --short HEAD`）
+- 涉及的执行引擎或插件名称与版本（如适用）
 - 复现步骤
 - 预期行为与实际行为
 - 相关错误信息、日志或截图

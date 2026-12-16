@@ -1,5 +1,7 @@
 # Security Policy
 
+[简体中文](./SECURITY.zh-CN.md)
+
 Thank you for helping keep SciForge and its users safe.
 
 ## Supported Versions

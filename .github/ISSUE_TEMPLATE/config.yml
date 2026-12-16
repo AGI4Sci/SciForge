@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability report
-    url: mailto:security@sciforge.ai
-    about: Please report security issues privately instead of opening a public issue.
-  - name: Contribution guide
-    url: https://github.com/AGI4Sci/SciForge/blob/gui/docs/CONTRIBUTING.md
-    about: Read the contribution workflow and validation expectations before opening a PR.
+  - name: 私下报告安全漏洞 / Security policy
+    url: https://github.com/AGI4Sci/SciForge/security/policy
+    about: 请按安全策略私下报告漏洞。Follow the policy to report vulnerabilities privately.
+  - name: 使用手册 / User guide
+    url: https://agi4sci.github.io/sciforge-docs-v2/
+    about: 查阅配置与操作说明。Find setup instructions and tutorials.
+  - name: 贡献指南 / Contributing
+    url: https://github.com/AGI4Sci/SciForge/blob/main/CONTRIBUTING.md
+    about: 查看开发流程与提交要求。Read the workflow and validation requirements.

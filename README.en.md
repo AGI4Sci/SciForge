@@ -6,7 +6,7 @@
 
 Researchers set a goal. Agents break it into tasks and run analyses with local tools. Researchers confirm the plan, approve consequential actions and decide whether to accept a result or request a revision. SciForge records the versions and decisions at each handoff so the team can identify which conclusions need review when an input changes.
 
-[Download](https://github.com/AGI4Sci/SciForge/releases) · [User guide](https://agi4sci.github.io/sciforge-docs-v2/) · [Research cases](./docs/CASES.md) · [Build from source](./INSTALL.en.md)
+[Install](./INSTALL.en.md) · [User guide](https://agi4sci.github.io/sciforge-docs-v2/) · [Research cases](./docs/CASES.md) · [Documentation index](./docs/README.md)
 
 ## What SciForge provides
 
@@ -46,7 +46,7 @@ Select an engine in settings. The current public source defaults to Codex and in
 
 ## Get started
 
-Choose an installer for your platform from [Releases](https://github.com/AGI4Sci/SciForge/releases), or run from source:
+For a packaged build, see the [v0.2.18 Frontier pre-release](https://github.com/AGI4Sci/SciForge/releases/tag/v0.2.18) and [download checks](./INSTALL.en.md). To run the current source, use the following commands.
 
 ```bash
 git clone https://github.com/AGI4Sci/SciForge.git
@@ -67,7 +67,9 @@ Source builds require **Node.js 22.13+** and platform-native build tools. Open a
 | [Development guide](./docs/DEVELOPMENT.md) | Setup, testing, builds and collaboration |
 | [Contribution guide](./docs/CONTRIBUTING.md) · [Security policy](./SECURITY.md) | Propose improvements and report vulnerabilities |
 
-Contributions of analysis tools, scientific previews, Skills, runtime adapters, reproducible cases and documentation are welcome. Submit research needs through the [request form](https://agi4sci.github.io/SciForge/submit/); confirmed submissions become public GitHub issues, so use information suitable for publication.
+[Report a bug](https://github.com/AGI4Sci/SciForge/issues/new?template=bug_report.yml) · [Suggest a feature](https://github.com/AGI4Sci/SciForge/issues/new?template=feature_request.yml) · [Describe a research need](https://agi4sci.github.io/SciForge/submit/)
+
+These forms create public issues. Remove credentials and unpublished data. Report security concerns privately through the [security policy](./SECURITY.md).
 
 This repository maintains the desktop client, domain extensions and shared contracts; cloud services are deployed separately. Installers, public source and case environments may use different versions. Reproduce each study with its specified commit and dependencies.
 

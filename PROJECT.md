@@ -1,8 +1,10 @@
-# SciForge 任务板
+# SciForge 任务板（2026 年 7 月存档）
+
+本页记录当时的工作区预览迁移计划。当前使用与开发入口见[文档导航](./docs/README.md)，已发布功能见[发行说明](https://github.com/AGI4Sci/SciForge/releases)。
 
 更新时间：2026-07-09
 
-## 当前状态
+## 当时的进度
 
 本阶段进入 Workspace 预览 / 编辑能力的渐进式架构迁移。目标是把 PDF、DOCX、Markdown、HTML、图片、文本、Office 子集和生命科学数据统一收敛到可扩展的新插件系统，让人类和 agent 能共同观察、交互、选择、注释和编辑数据。科学模态先聚焦生命科学领域。
 
