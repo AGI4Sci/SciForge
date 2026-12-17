@@ -12,12 +12,14 @@ Researchers set a goal. Agents break it into tasks and run analyses with local t
 
 | Capability | How it helps research |
 | --- | --- |
-| **Cross-role collaboration** | Define task inputs, deliverables and acceptance criteria around a shared research goal. Contributors submit versioned results; project owners review, request revisions or accept them before downstream work proceeds. |
+| **Cross-role collaboration** | Define task inputs, deliverables and acceptance criteria around a shared research goal. Contributors submit versioned results; project owners review, request revisions or accept them before downstream work proceeds. An overview shows each project's adoption progress, blocked tasks and the decisions waiting on you; the inbox puts decisions that block the most downstream work, and those waiting longest, first. |
+| **Feishu group collaboration** (in progress) | Available so far: mention the bot in a project group to check progress or assign work, or message it privately after choosing a project. The bot can turn Feishu meeting minutes into key points, decisions and to-dos. Group replies and issue drafts are sent only after the owner approves them on the desktop. |
 | **Shared cloud documents** | Use the embedded SiYuan editor alongside conversations. Access personal and project spaces through account and membership permissions, and keep research notes, comments and result summaries together. |
 | **Evidence chains and independent review** | Connect claims to source locations, data and file versions, analysis records and review decisions. Preserve review snapshots, flag results affected by upstream changes and inspect evidence gaps through read-only review. |
-| **Scientific tools and laboratory resources** | Connect analysis tools and authorized resources through domain extensions, plugins, Skills and MCP, working with literature, code, figures, sequences, molecules and omics data. |
+| **Workspace data boundary** | Raw data stays outside the agent workspace. Every tool call is checked against a data manifest before it runs, and unlisted paths and objects are denied by default. Egress checks identify copies by content hash: raw and restricted data never leave, and non-public derived data needs a recorded approval. |
+| **Scientific tools and laboratory resources** | Connect analysis tools and authorized resources through domain extensions, plugins, Skills and MCP, working with literature, code, figures, sequences, molecules and omics data. Desktop application control (under evaluation) can use DeepSeek Harness Computer Use or Cua Driver, with each operation and each application confirmed by the user. |
 
-The desktop runs local research and tools; cloud services maintain projects, membership and delivery state. With the corresponding services configured, a mobile messaging entry point supports progress checks and human responses. An AI coordinator helps organize plans and progress, while authorized researchers confirm formal assignments, consequential approvals and acceptance.
+The desktop runs local research and tools; cloud services maintain projects, membership and delivery state. With the corresponding services configured, Feishu or another mobile messaging entry point supports progress checks and human responses. An AI coordinator helps organize plans and progress, while authorized researchers confirm formal assignments, consequential approvals and acceptance.
 
 ## Research cases
 

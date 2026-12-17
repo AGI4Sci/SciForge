@@ -11,7 +11,7 @@ SciForge supports research that needs repeated analysis, multiple contributors a
 | Desktop workbench | Local sessions, files, scientific previews, tool execution and human review. |
 | Execution engines | Pi, Codex, Claude Code or DSH handle agent work through a shared adapter contract. |
 | Cloud services | Projects, membership, assignments, delivery versions, human decisions and managed document spaces. |
-| Mobile messaging entry point | With messaging services configured, inspect status, receive notifications and respond to human requests. |
+| Feishu and mobile messaging | With messaging services configured, inspect status, receive notifications and respond to human requests. Feishu groups can query progress and assign work directly. |
 | Domain extensions and resource connections | Integrate tools and authorized data through plugins, Skills, MCP and governed capabilities. |
 
 This repository maintains the client and shared contracts; servers are deployed separately. Local execution and cloud project access are configured separately. The public source currently defaults to Codex and includes a separate Pi adapter. Each adapter declares its supported operations; support is not identical across engines.
@@ -22,7 +22,17 @@ A project defines its goals, roles, inputs and delivery requirements before cont
 
 Users, enrolled devices and local agents have distinct identities. Human requests bind to specific tasks and versions; ordinary chat replies do not become formal authorization. An AI coordinator can organize plans and progress, while researchers retain control over assignments, consequential approvals and acceptance. Subsequent work continues from recorded task state and materials.
 
+The collaboration overview lists, per project, adoption progress, blocked tasks, work in progress and deliveries awaiting confirmation, along with the decisions waiting on the current user. The inbox lists the user's own decisions first, ordered by how many downstream modules each blocks and how long it has waited, and shows both. Project activity lives in the timeline with member and type filters. Stale or offline data is labelled as such rather than shown as zero.
+
 Implementation: [Collaboration domain](../packages/domains/collaboration/README.md) · [Identity and access context](./contexts/identity-access/CONTEXT.md).
+
+## Feishu group collaboration (in progress)
+
+This feature is still being built. What follows is what is available so far.
+
+Each Feishu group is bound to one project and to its owner's agent. Authorized members mention the bot in the group to check progress or assign work; in a private chat they first choose a project from the list. `/进展`, `/谁在做` and `/卡住了` read the current state from the linked repository's issues and pull requests, and a weekly report can be posted to the group.
+
+Group reply drafts and issue drafts go to the owner's inbox and are sent only after the owner reviews and signs them on the desktop. In groups with meeting minutes enabled, the bot turns the Feishu minutes linked in the message into key points, decisions and to-dos, and attaches the original transcript. It reads only authorized documents and minutes linked in the current message and does not store meeting audio or video.
 
 ## Shared cloud documents
 
@@ -48,7 +58,15 @@ Domain packages own their UI and backend contracts. Plugins, Skills and MCP can 
 
 Teams can adapt these interfaces to internal data systems, compute resources and business tools. Resource accounts, accessible data and connectors require configuration for the laboratory environment. Material collection and weekly reporting can reuse task and approval mechanisms; business-specific rules and on-site integration belong to the deployment.
 
+Desktop application control currently has two integrations under evaluation; one will remain afterwards. The first uses DeepSeek Harness Computer Use on macOS 14 or later and Windows 11: the agent writes a program that observes and operates applications, and DeepSeek-V4.1-Flash-1214 (API model `deepseek-flash`) is trained for these tasks. Before each program runs, SciForge shows its description, the applications it will use and its full code for the user to confirm. Only confirmed applications receive access for the session, and grants are not kept across sessions. Programs run in the current workspace and can write only there. The second uses Cua Driver on macOS, whose side panel previews a window and clicks or types into a selected element, with every action confirmed.
+
 Implementation: [Domain package architecture](./domain-package-architecture.zh-CN.md) · [Plugins](../plugins/README.md) · [Model access](./model-access-and-tracing.md).
+
+## Workspace data boundary
+
+The data boundary has three layers. The first keeps raw data in an owner-only vault outside the agent workspace, so the agent never sees a raw path it can read. The second checks every tool call against a data manifest before it runs; unlisted paths, paths outside the workspace, unknown objects and agent shell access are denied by default. The third identifies copies by content hash at egress: raw and restricted data never leave, and non-public derived data needs a recorded approval before reaching a strict sink.
+
+Only enrolled workspaces are under the boundary. An enrolled workspace with a missing or invalid policy, or an unreadable enrollment registry, fails closed rather than open. The boundary does not redact content and does not replace service-side permissions.
 
 ## What to check when reviewing a claim
 
